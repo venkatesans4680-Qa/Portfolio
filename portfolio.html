@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Venkatesan S — QA Automation Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink: #0d0d0d; --paper: #f5f0e8; --accent: #c94f2c; --accent2: #2c6ec9;
+      --green: #2c9c5e; --muted: #7a7369; --border: #d6cfc2; --card: #fff9f0;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--paper); color: var(--ink); font-family: 'Syne', sans-serif; overflow-x: hidden; }
+    body::before {
+      content: ''; position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 999; opacity: 0.4;
+    }
+
+    /* HEADER */
+    header { padding: 2.5rem 4rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid var(--border); animation: fadeDown 0.7s ease both; }
+    .logo { font-family: 'DM Serif Display', serif; font-size: 1.05rem; letter-spacing: 0.03em; }
+    nav a { font-family: 'DM Mono', monospace; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); text-decoration: none; margin-left: 2rem; transition: color 0.2s; }
+    nav a:hover { color: var(--accent); }
+
+    /* HERO */
+    .hero { padding: 5rem 4rem 4rem; display: grid; grid-template-columns: 1fr 400px; gap: 5rem; align-items: center; animation: fadeUp 0.9s 0.1s ease both; }
+    .hero-tag { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.4rem; }
+    .hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(1.5rem, 3.5vw, 3rem); line-height: 1.0; }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero-sub { margin-top: 1.8rem; font-size: 0.93rem; line-height: 1.75; color: var(--muted); max-width: 500px; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.8rem; }
+    .badge { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.28rem 0.7rem; border-radius: 2px; border: 1px solid var(--border); color: var(--ink); background: var(--card); }
+    .badge.highlight { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .hero-cta { margin-top: 2.2rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 0.72rem 1.6rem; font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; border-radius: 2px; transition: all 0.2s; cursor: pointer; }
+    .btn-primary { background: var(--ink); color: var(--paper); border: 1.5px solid var(--ink); }
+    .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+    .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--border); }
+    .btn-outline:hover { border-color: var(--ink); }
+
+    /* HERO CARD */
+    .hero-card { background: var(--card); border: 1.5px solid var(--border); border-radius: 4px; padding: 2rem; position: relative; overflow: hidden; }
+    .hero-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+    .hackathon-banner { background: linear-gradient(135deg, #fff8e1, #fff3cd); border: 1px solid #f0d060; border-radius: 3px; padding: 0.8rem 1rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.6rem; }
+    .hackathon-banner .trophy { font-size: 1.1rem; }
+    .hackathon-banner p { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.08em; color: #7a6010; line-height: 1.4; }
+    .hackathon-banner strong { color: #5a4000; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+    .stat { border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+    .stat:nth-child(3), .stat:nth-child(4) { border-bottom: none; padding-bottom: 0; }
+    .stat-num { font-family: 'DM Serif Display', serif; font-size: 2rem; color: var(--ink); line-height: 1; }
+    .stat-label { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 0.25rem; }
+
+    /* DIVIDER */
+    .section-divider { display: flex; align-items: center; padding: 0.5rem 4rem; }
+    .section-divider span { font-family: 'DM Mono', monospace; font-size: 0.63rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); white-space: nowrap; margin-right: 1.5rem; }
+    .section-divider hr { flex: 1; border: none; border-top: 1px solid var(--border); }
+
+    /* TOOLS */
+    .tools-section { padding: 3rem 4rem; animation: fadeUp 0.9s 0.2s ease both; }
+    .tools-section h2 { font-family: 'DM Serif Display', serif; font-size: 2.2rem; margin-bottom: 0.5rem; }
+    .section-sub { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 2.5rem; }
+    .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+    .tool-card { background: var(--card); border: 1.5px solid var(--border); border-radius: 4px; padding: 1.75rem; transition: all 0.25s; position: relative; overflow: hidden; }
+    .tool-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(13,13,13,0.09); border-color: var(--ink); }
+    .tool-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; opacity: 0; transition: opacity 0.25s; }
+    .tool-card:hover::after { opacity: 1; }
+    .tool-card.playwright::after { background: linear-gradient(90deg, var(--accent2), var(--accent)); }
+    .tool-card.tamper::after { background: linear-gradient(90deg, var(--green), var(--accent2)); }
+    .tool-card.env::after { background: linear-gradient(90deg, var(--accent), #e07b20); }
+    .tool-type { display: inline-block; font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--paper); padding: 0.2rem 0.6rem; border-radius: 2px; margin-bottom: 1rem; }
+    .tool-type.playwright-tag { background: var(--accent2); }
+    .tool-type.script-tag { background: var(--green); }
+    .tool-type.env-tag { background: #e07b20; }
+    .tool-title { font-family: 'DM Serif Display', serif; font-size: 1.25rem; margin-bottom: 0.75rem; line-height: 1.2; }
+    .tool-desc { font-size: 0.84rem; line-height: 1.7; color: var(--muted); }
+    .tool-impact { margin-top: 1.2rem; display: flex; align-items: center; gap: 0.6rem; background: var(--paper); border: 1px solid var(--border); border-radius: 3px; padding: 0.6rem 0.85rem; }
+    .impact-num { font-family: 'DM Serif Display', serif; font-size: 1.4rem; color: var(--accent); line-height: 1; }
+    .impact-label { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.08em; color: var(--muted); line-height: 1.35; }
+    .tool-tech { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tech-tag { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.08em; color: var(--ink); background: var(--paper); border: 1px solid var(--border); padding: 0.18rem 0.5rem; border-radius: 2px; }
+
+    /* ACHIEVEMENTS STRIP */
+    .achievements-strip { padding: 3rem 4rem; background: var(--ink); color: var(--paper); display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+    .achievement { border-right: 1px solid rgba(255,255,255,0.1); padding-right: 2rem; }
+    .achievement:last-child { border-right: none; }
+    .achievement-num { font-family: 'DM Serif Display', serif; font-size: 2.8rem; line-height: 1; color: #c9a87c; }
+    .achievement-label { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245,240,232,0.55); margin-top: 0.4rem; line-height: 1.4; }
+
+    /* SKILLS */
+    .skills-section { padding: 3rem 4rem; animation: fadeUp 0.9s 0.3s ease both; }
+    .skills-section h2 { font-family: 'DM Serif Display', serif; font-size: 2.2rem; margin-bottom: 2.5rem; }
+    .skills-categories { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+    .skill-category { background: var(--card); border: 1.5px solid var(--border); border-radius: 4px; padding: 1.5rem; }
+    .skill-category-title { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--border); }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill-pill { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.05em; padding: 0.3rem 0.7rem; border-radius: 20px; border: 1px solid var(--border); color: var(--ink); background: var(--paper); transition: all 0.2s; }
+    .skill-pill:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .skill-pill.core { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+    /* EXPERIENCE */
+    .experience-section { padding: 3rem 4rem; animation: fadeUp 0.9s 0.35s ease both; }
+    .experience-section h2 { font-family: 'DM Serif Display', serif; font-size: 2.2rem; margin-bottom: 2.5rem; }
+    .exp-entry { display: grid; grid-template-columns: 220px 1fr; gap: 3rem; padding: 2.5rem 0; border-bottom: 1px solid var(--border); }
+    .exp-entry:last-child { border-bottom: none; }
+    .exp-company { font-family: 'DM Serif Display', serif; font-size: 1.1rem; }
+    .exp-role { font-family: 'DM Mono', monospace; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-top: 0.3rem; }
+    .exp-period { font-family: 'DM Mono', monospace; font-size: 0.63rem; color: var(--muted); margin-top: 0.5rem; line-height: 1.5; }
+    .exp-right { display: flex; flex-direction: column; gap: 0.7rem; }
+    .exp-item { font-size: 0.87rem; line-height: 1.65; color: #3a3530; padding-left: 1.2rem; position: relative; }
+    .exp-item::before { content: '—'; position: absolute; left: 0; color: var(--accent); font-size: 0.8rem; }
+    .exp-item strong { color: var(--ink); font-weight: 700; }
+
+    /* EDUCATION */
+    .education-section { padding: 3rem 4rem; }
+    .education-section h2 { font-family: 'DM Serif Display', serif; font-size: 2.2rem; margin-bottom: 2rem; }
+    .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .edu-card { background: var(--card); border: 1.5px solid var(--border); border-radius: 4px; padding: 1.5rem; position: relative; }
+    .edu-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 4px 0 0 4px; }
+    .edu-card.degree::before { background: var(--accent2); }
+    .edu-card.cert::before { background: var(--green); }
+    .edu-type { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+    .edu-title { font-family: 'DM Serif Display', serif; font-size: 1rem; margin-bottom: 0.25rem; }
+    .edu-institution { font-size: 0.82rem; color: var(--muted); }
+    .edu-meta { font-family: 'DM Mono', monospace; font-size: 0.62rem; color: var(--accent); margin-top: 0.5rem; }
+
+    /* CONTACT */
+    .contact-section { padding: 5rem 4rem; background: var(--ink); color: var(--paper); position: relative; overflow: hidden; }
+    .contact-section::before { content: 'QA'; position: absolute; right: 2rem; top: 50%; transform: translateY(-50%); font-family: 'DM Serif Display', serif; font-size: 16rem; color: rgba(255,255,255,0.03); pointer-events: none; line-height: 1; }
+    .contact-section h2 { font-family: 'DM Serif Display', serif; font-size: clamp(2rem, 4vw, 3.5rem); margin-bottom: 0.5rem; }
+    .contact-section h2 em { font-style: italic; color: #c9a87c; }
+    .contact-sub { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.08em; color: rgba(245,240,232,0.45); margin-bottom: 2.5rem; }
+    .contact-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .contact-link { display: inline-flex; align-items: center; gap: 0.5rem; font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--paper); text-decoration: none; border: 1px solid rgba(245,240,232,0.2); padding: 0.7rem 1.4rem; border-radius: 2px; transition: all 0.2s; }
+    .contact-link:hover { background: rgba(245,240,232,0.07); border-color: rgba(245,240,232,0.5); }
+    .contact-link svg { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; }
+
+    footer { background: #080808; color: rgba(245,240,232,0.3); padding: 1.4rem 4rem; display: flex; justify-content: space-between; align-items: center; }
+    footer span { font-family: 'DM Mono', monospace; font-size: 0.63rem; letter-spacing: 0.08em; }
+
+    @keyframes fadeDown { from { opacity:0; transform:translateY(-16px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+
+    @media (max-width: 900px) {
+      header, .hero, .tools-section, .skills-section, .experience-section,
+      .education-section, .contact-section, footer, .section-divider { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-card { display: none; }
+      .exp-entry { grid-template-columns: 1fr; gap: 1rem; }
+      .achievements-strip { grid-template-columns: 1fr 1fr; padding: 2rem 1.5rem; }
+      .edu-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+ 
+  <nav>
+    <a href="#tools">Tools</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <p class="hero-tag">QA Automation Engineer · Amazon Development Center · Chennai</p>
+    <h1>Venkatesan S<br/><em>quality Service Associate</em><br/>at Amazon.</h1>
+    <p class="hero-sub">2+ years ensuring end-to-end quality for Goodreads — serving 150+ million users across Web, Android, and iOS. I don't just find bugs; I build tools that prevent them.</p>
+    <div class="hero-badges">
+      <span class="badge highlight">🏆 Hackathon 2025 Runner-Up</span>
+      <span class="badge">Playwright</span>
+      <span class="badge">Selenium</span>
+      <span class="badge">Espresso</span>
+      <span class="badge">CI/CD</span>
+    </div>
+    <div class="hero-cta">
+      <a href="mailto:venkatesans4680@gmail.com" class="btn btn-primary">Get in Touch</a>
+      <a href="https://www.linkedin.com/in/venkatesan-s-0982bb264" target="_blank" class="btn btn-outline">LinkedIn ↗</a>
+    </div>
+  </div>
+
+  <div class="hero-card">
+    <div class="hackathon-banner">
+      <span class="trophy">🏆</span>
+      <p><strong>Hackathon 2025</strong><br/>Runner-Up · Innovative Category</p>
+    </div>
+    <div class="stat-grid">
+      <div class="stat"><div class="stat-num">150M+</div><div class="stat-label">Users Served</div></div>
+      <div class="stat"><div class="stat-num">30%</div><div class="stat-label">More Bugs Found</div></div>
+      <div class="stat"><div class="stat-num">84h</div><div class="stat-label">Saved per Cycle</div></div>
+      <div class="stat"><div class="stat-num">100+</div><div class="stat-label">Tests Automated</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"><span>Tools I Built</span><hr/></div>
+
+<section class="tools-section" id="tools">
+  <h2>Internal tools I engineered</h2>
+  <p class="section-sub">Beyond testing — I build automation tools that save real hours every day.</p>
+  <div class="tools-grid">
+
+    <div class="tool-card playwright">
+      <span class="tool-type playwright-tag">Playwright · Automation</span>
+      <div class="tool-title">Bulk Account Management Tool</div>
+      <p class="tool-desc">Playwright-based tool that automatically logs into and bulk-deletes multiple inactive test accounts, eliminating tedious manual cleanup before and after test cycles.</p>
+      <div class="tool-impact">
+        <div class="impact-num">1h</div>
+        <div class="impact-label">manual effort saved<br/>every single day</div>
+      </div>
+      <div class="tool-tech">
+        <span class="tech-tag">Playwright</span><span class="tech-tag">TypeScript</span><span class="tech-tag">Async/Await</span><span class="tech-tag">Batch Processing</span>
+      </div>
+    </div>
+
+    <div class="tool-card playwright">
+      <span class="tool-type playwright-tag">Playwright · Automation</span>
+      <div class="tool-title">Multi-Account Creation Tool</div>
+      <p class="tool-desc">Concurrent account generation tool that provisions multiple Web labs test accounts in parallel — reducing setup time and accelerating test execution readiness significantly.</p>
+      <div class="tool-impact">
+        <div class="impact-num">⚡</div>
+        <div class="impact-label">concurrent generation<br/>faster test readiness</div>
+      </div>
+      <div class="tool-tech">
+        <span class="tech-tag">Playwright</span><span class="tech-tag">TypeScript</span><span class="tech-tag">Concurrency</span><span class="tech-tag">Test Setup</span>
+      </div>
+    </div>
+
+    <div class="tool-card env">
+      <span class="tool-type env-tag">DevTools · Environment</span>
+      <div class="tool-title">Pre-Prod to Prod Converter</div>
+      <p class="tool-desc">One-click environment switching tool enabling seamless navigation between pre-production and production — ensuring accurate production-equivalent test validation with no manual URL fiddling.</p>
+      <div class="tool-impact">
+        <div class="impact-num">2h</div>
+        <div class="impact-label">environment switching<br/>effort reduced per cycle</div>
+      </div>
+      <div class="tool-tech">
+        <span class="tech-tag">Browser Automation</span><span class="tech-tag">Env Config</span><span class="tech-tag">URL Mapping</span>
+      </div>
+    </div>
+
+    <div class="tool-card tamper">
+      <span class="tool-type script-tag">Tampermonkey · Integration</span>
+      <div class="tool-title">TestRail Reporting Scripts</div>
+      <p class="tool-desc">Custom Tampermonkey userscripts integrated into TestRail, streamlining test case reporting, bulk status updates, and execution tracking — all from within the browser, no context switching.</p>
+      <div class="tool-impact">
+        <div class="impact-num">1h</div>
+        <div class="impact-label">reporting effort saved<br/>every single day</div>
+      </div>
+      <div class="tool-tech">
+        <span class="tech-tag">Tampermonkey</span><span class="tech-tag">JavaScript</span><span class="tech-tag">TestRail API</span><span class="tech-tag">Browser Scripts</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="achievements-strip">
+  <div class="achievement"><div class="achievement-num">150M+</div><div class="achievement-label">Users on Goodreads across Web, Android & iOS</div></div>
+  <div class="achievement"><div class="achievement-num">30%</div><div class="achievement-label">More defects found vs team average — consecutive months</div></div>
+  <div class="achievement"><div class="achievement-num">84h</div><div class="achievement-label">Manual testing effort saved per regression cycle</div></div>
+  <div class="achievement"><div class="achievement-num">2+</div><div class="achievement-label">Hours saved daily across all internal tools combined</div></div>
+</div>
+
+<div class="section-divider"><span>Skills</span><hr/></div>
+
+<section class="skills-section" id="skills">
+  <h2>What I work with</h2>
+  <div class="skills-categories">
+    <div class="skill-category">
+      <div class="skill-category-title">Test Automation</div>
+      <div class="skill-list">
+        <span class="skill-pill core">Playwright</span><span class="skill-pill core">Selenium</span><span class="skill-pill core">Espresso</span><span class="skill-pill">Cypress</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-category-title">Programming & Scripting</div>
+      <div class="skill-list">
+        <span class="skill-pill core">Java</span><span class="skill-pill core">TypeScript</span><span class="skill-pill">JavaScript</span><span class="skill-pill">HTML / CSS</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-category-title">CI/CD & DevTools</div>
+      <div class="skill-list">
+        <span class="skill-pill core">Jenkins</span><span class="skill-pill core">Git / GitHub</span><span class="skill-pill">VS Code</span><span class="skill-pill">Android Studio</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-category-title">Testing Types</div>
+      <div class="skill-list">
+        <span class="skill-pill">E2E Testing</span><span class="skill-pill">Regression</span><span class="skill-pill">Smoke / Sanity</span><span class="skill-pill">Exploratory</span><span class="skill-pill">Black Box</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-category-title">Tools & Platforms</div>
+      <div class="skill-list">
+        <span class="skill-pill core">TestRail</span><span class="skill-pill core">JIRA</span><span class="skill-pill">Web</span><span class="skill-pill">Android</span><span class="skill-pill">iOS</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-category-title">Methodologies</div>
+      <div class="skill-list">
+        <span class="skill-pill core">Agile / Scrum</span><span class="skill-pill">SDLC</span><span class="skill-pill">STLC</span><span class="skill-pill">POM</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"><span>Experience</span><hr/></div>
+
+<section class="experience-section" id="experience">
+  <h2>Where I've worked</h2>
+  <div class="exp-entry">
+    <div>
+      <div class="exp-company">Amazon · Goodreads</div>
+      <div class="exp-role">Quality Service Associate (QA)</div>
+      <div class="exp-period">March 2024 – Present<br/>Chennai, India</div>
+    </div>
+    <div class="exp-right">
+      <div class="exp-item">Led <strong>Test Suite Optimization</strong> initiative, eliminating redundant test cases and reducing manual testing effort by <strong>84 hours per cycle</strong>.</div>
+      <div class="exp-item">Engineered a <strong>Playwright-based bulk account management tool</strong> saving 1h of manual effort daily, and a <strong>multi-account creation tool</strong> enabling concurrent test account provisioning.</div>
+      <div class="exp-item">Built a <strong>pre-prod to prod converter</strong> reducing environment switching effort by 2 hours per cycle, ensuring accurate production-equivalent test navigation.</div>
+      <div class="exp-item">Developed <strong>Tampermonkey scripts integrated with TestRail</strong>, enhancing test reporting efficiency and saving ~1 hour per day.</div>
+      <div class="exp-item">Recognized as <strong>top defect contributor</strong> for consecutive months — consistently identifying <strong>30% more bugs</strong> than team average through exploratory and edge-case testing.</div>
+      <div class="exp-item"><strong>Automated 100+ web test cases</strong> using internal Playwright framework, reducing 8–10 hours of manual regression per cycle; resolved flaky tests and improved CI pipeline reliability via Jenkins.</div>
+      <div class="exp-item">Executed end-to-end testing across <strong>Web, Android, and iOS</strong> for Goodreads — functional, regression, UI, and cross-browser scenarios serving 150M+ users globally.</div>
+      <div class="exp-item">Participated in <strong>Hackathon 2025</strong> — awarded <strong>Runner-Up in the Innovative Category</strong>.</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"><span>Education</span><hr/></div>
+
+<section class="education-section">
+  <h2>Background</h2>
+  <div class="edu-grid">
+    <div class="edu-card degree">
+      <div class="edu-type">Degree</div>
+      <div class="edu-title">B.Tech — Information Technology</div>
+      <div class="edu-institution">Hindusthan College of Engineering & Technology, Tamil Nadu</div>
+      <div class="edu-meta">CGPA: 8.65 / 10 · June 2019 – May 2023</div>
+    </div>
+    <div class="edu-card cert">
+      <div class="edu-type">Certification</div>
+      <div class="edu-title">Java Full Stack Development</div>
+      <div class="edu-institution">JSPYDERS Institute, Chennai</div>
+      <div class="edu-meta">June 2023 – December 2023</div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <h2>Let's build<br/><em>something reliable.</em></h2>
+  <p class="contact-sub">Open to QA Automation Engineer roles at product-based companies · Chennai / Bangalore</p>
+  <div class="contact-links">
+    <a href="mailto:venkatesans4680@gmail.com" class="contact-link">
+      <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      venkatesans4680@gmail.com
+    </a>
+    <a href="https://www.linkedin.com/in/venkatesan-s-0982bb264" target="_blank" class="contact-link">
+      <svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM9 17H6.5v-7H9v7zm-1.25-8a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zM18 17h-2.5v-3.5c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5V17H10v-7h2.5v1.1c.46-.7 1.3-1.1 2.25-1.1 1.79 0 3.25 1.46 3.25 3.25V17z"/></svg>
+      LinkedIn ↗
+    </a>
+    <a href="tel:+919360872018" class="contact-link">
+      <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.45 2.33.69 3.58.69a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.56 21 3 13.44 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.24 2.45.69 3.57a1 1 0 0 1-.23 1.02l-2.34 2.2z"/></svg>
+      +91 93608 72018
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Venkatesan S.</span>
+  <span>QA Automation Engineer · Amazon · Chennai</span>
+</footer>
+
+</body>
+</html>
